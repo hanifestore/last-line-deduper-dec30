@@ -4,9 +4,11 @@
 // compacted in place from the end of the buffer.
 const fs = require('fs');
 
-const name = fs.readdirSync('/input')[0];
+const inDir = process.env.MAKEFUN_INPUT_DIR || '/input';
+const outDir = process.env.MAKEFUN_OUTPUT_DIR || '/output';
+const name = fs.readdirSync(inDir)[0];
 const id = name.endsWith('.in') ? name.slice(0, -3) : name;
-const buf = fs.readFileSync('/input/' + name);
+const buf = fs.readFileSync(inDir + '/' + name);
 const n = buf.length;
 const u = new Uint8Array(buf.buffer, buf.byteOffset, n);
 
@@ -106,4 +108,4 @@ while (e >= 0) {
   e = i;
 }
 
-fs.writeFileSync('/output/' + id + '.out', buf.subarray(w));
+fs.writeFileSync(outDir + '/' + id + '.out', buf.subarray(w));
